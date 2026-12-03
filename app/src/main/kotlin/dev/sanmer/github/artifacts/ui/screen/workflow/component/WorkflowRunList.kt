@@ -40,8 +40,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
@@ -171,7 +171,7 @@ private fun WorkflowRunItem(
                 else -> Icon(
                     painter = painterResource(R.drawable.caret_right),
                     contentDescription = null,
-                    modifier = Modifier.rotate(animatedDegrees)
+                    modifier = Modifier.graphicsLayer { rotationZ = animatedDegrees }
                 )
             }
         }

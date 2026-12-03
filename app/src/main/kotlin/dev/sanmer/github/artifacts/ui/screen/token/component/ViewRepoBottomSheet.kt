@@ -50,7 +50,7 @@ fun ViewRepoBottomSheet(
         style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
-            .padding(top = 30.dp, bottom = 10.dp)
+            .padding(top = 30.dp, bottom = 15.dp)
     )
 
     RepoItem(
@@ -87,6 +87,7 @@ fun ViewRepoBottomSheet(
             contentColor = MaterialTheme.colorScheme.onErrorContainer,
             containerColor = MaterialTheme.colorScheme.errorContainer
         ),
+        shapes = ButtonDefaults.shapes(),
         modifier = Modifier
             .padding(start = 15.dp, end = 15.dp, bottom = 15.dp)
             .fillMaxWidth()

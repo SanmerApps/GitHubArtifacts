@@ -1,11 +1,6 @@
 package dev.sanmer.github.artifacts.ui.screen.home
 
 import android.content.Intent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -15,8 +10,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -43,10 +40,19 @@ fun HomeScreen(
             )
         },
         floatingActionButton = {
-            ActionButton(
+            FloatingActionButton(
                 onClick = { goTo(Screen.Token) },
-                visible = isScrollingUp
-            )
+                shape = CircleShape,
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = isScrollingUp,
+                    alignment = Alignment.BottomEnd
+                )
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.key_fill),
+                    contentDescription = null
+                )
+            }
         }
     ) { contentPadding ->
         viewModel.data.onSuccess { list ->
@@ -85,23 +91,3 @@ private fun TopBar(
     },
     scrollBehavior = scrollBehavior
 )
-
-@Composable
-private fun ActionButton(
-    onClick: () -> Unit,
-    visible: Boolean = true
-) = AnimatedVisibility(
-    visible = visible,
-    enter = fadeIn() + scaleIn(),
-    exit = scaleOut() + fadeOut()
-) {
-    FloatingActionButton(
-        onClick = onClick,
-        shape = CircleShape
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.key_fill),
-            contentDescription = null
-        )
-    }
-}

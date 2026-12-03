@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -54,7 +55,7 @@ fun AddRepoBottomSheet(
         style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
-            .padding(top = 30.dp, bottom = 10.dp)
+            .padding(top = 30.dp, bottom = 15.dp)
     )
 
     Column(
@@ -71,6 +72,7 @@ fun AddRepoBottomSheet(
             Button(
                 onClick = onFetch,
                 enabled = input.isNotEmpty,
+                shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = stringResource(R.string.edit_fetch))
@@ -78,7 +80,8 @@ fun AddRepoBottomSheet(
         }.onLoading {
             Loading(
                 modifier = Modifier
-                    .height(201.dp)
+                    .height(200.dp)
+                    .padding(bottom = 30.dp)
                     .fillMaxWidth()
             )
         }.onSuccess {
@@ -100,6 +103,7 @@ fun AddRepoBottomSheet(
 
             Button(
                 onClick = { onSave(it) },
+                shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = stringResource(R.string.edit_save))
@@ -118,6 +122,7 @@ fun AddRepoBottomSheet(
 
             Button(
                 onClick = onRevert,
+                shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = stringResource(R.string.edit_back))

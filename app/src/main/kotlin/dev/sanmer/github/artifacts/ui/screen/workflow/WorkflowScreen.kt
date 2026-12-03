@@ -31,7 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -256,7 +256,7 @@ private fun TopBar(
             Icon(
                 painter = painterResource(R.drawable.arrows_clockwise),
                 contentDescription = null,
-                modifier = Modifier.rotate(rotation.value)
+                modifier = Modifier.graphicsLayer { rotationZ = rotation.value }
             )
         }
     },

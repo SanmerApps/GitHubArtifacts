@@ -49,7 +49,7 @@ inline fun <reified T : Enum<T>> EnumBottomSheet(
         style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
-            .padding(top = 30.dp, bottom = 10.dp)
+            .padding(top = 30.dp, bottom = 15.dp)
     )
 
     FlowRow(

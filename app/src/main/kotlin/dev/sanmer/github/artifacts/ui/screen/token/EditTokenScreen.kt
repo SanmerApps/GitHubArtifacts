@@ -1,10 +1,5 @@
 package dev.sanmer.github.artifacts.ui.screen.token
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.imePadding
@@ -22,8 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -81,12 +78,28 @@ fun EditTokenScreen(
             )
         },
         floatingActionButton = {
-            ActionButton(
-                isChanged = viewModel.isChanged,
-                onSave = { viewModel.saveToken(goBack) },
-                onAdd = { viewModel.bottomSheet = BottomSheet.AddRepo(LoadData.Pending) },
-                visible = viewModel.bottomSheet == BottomSheet.None && isScrollingUp
-            )
+            FloatingActionButton(
+                onClick = {
+                    if (viewModel.isChanged) {
+                        viewModel.saveToken(goBack)
+                    } else {
+                        viewModel.bottomSheet = BottomSheet.AddRepo(LoadData.Pending)
+                    }
+                },
+                shape = CircleShape,
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = isScrollingUp,
+                    alignment = Alignment.BottomEnd
+                )
+            ) {
+                Icon(
+                    painter = painterResource(
+                        if (viewModel.isChanged) R.drawable.floppy_disk_back_fill
+                        else R.drawable.plus
+                    ),
+                    contentDescription = null
+                )
+            }
         }
     ) { contentPadding ->
         LazyColumn(
@@ -155,37 +168,3 @@ private fun TopBar(
     },
     scrollBehavior = scrollBehavior
 )
-
-@Composable
-private fun ActionButton(
-    isChanged: Boolean,
-    onSave: () -> Unit,
-    onAdd: () -> Unit,
-    visible: Boolean = true
-) = AnimatedVisibility(
-    visible = visible,
-    enter = fadeIn() + scaleIn(),
-    exit = scaleOut() + fadeOut()
-) {
-    val keyboardController = LocalSoftwareKeyboardController.current
-    FloatingActionButton(
-        onClick = {
-            keyboardController?.hide()
-            when {
-                isChanged -> onSave()
-                else -> onAdd()
-            }
-        },
-        shape = CircleShape
-    ) {
-        Icon(
-            painter = painterResource(
-                when {
-                    isChanged -> R.drawable.floppy_disk_back_fill
-                    else -> R.drawable.plus
-                }
-            ),
-            contentDescription = null
-        )
-    }
-}
