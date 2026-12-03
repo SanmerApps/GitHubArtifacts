@@ -52,7 +52,7 @@ class EditTokenViewModel(
         viewModelScope.launch {
             if (isEdit) {
                 dbRepository.getTokenAndReposAsFlow(tokenId)
-                    .collect { (token, list) ->
+                    .collect { (val token, val list = repos) ->
                         tokenInput.update(token)
                         repos = list.sortedByDescending { it.pushedAt }
                     }
