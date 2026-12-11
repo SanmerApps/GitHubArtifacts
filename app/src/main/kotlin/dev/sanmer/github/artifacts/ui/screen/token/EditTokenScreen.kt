@@ -43,6 +43,7 @@ fun EditTokenScreen(
     goTo: (Screen) -> Unit,
     goBack: () -> Unit
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val listState = rememberLazyListState()
     val isScrollingUp by listState.isScrollingUp()
@@ -81,6 +82,7 @@ fun EditTokenScreen(
             FloatingActionButton(
                 onClick = {
                     if (viewModel.isChanged) {
+                        if (!viewModel.isEdit) keyboardController?.hide()
                         viewModel.saveToken(goBack)
                     } else {
                         viewModel.bottomSheet = BottomSheet.AddRepo(LoadData.Pending)
