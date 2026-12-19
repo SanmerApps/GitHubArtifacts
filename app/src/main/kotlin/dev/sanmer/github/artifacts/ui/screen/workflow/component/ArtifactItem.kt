@@ -16,7 +16,7 @@ import dev.sanmer.github.artifacts.ktx.formatFileSize
 import dev.sanmer.github.artifacts.ui.component.Title
 import dev.sanmer.github.artifacts.ui.component.Value
 import dev.sanmer.github.model.artifact.Artifact
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 
@@ -57,7 +57,7 @@ private fun Values(
 
     Value(
         value = remember(artifact.id) {
-            artifact.updatedAt.toLocalDateTime(TimeZone.currentSystemDefault())
+            artifact.updatedAt.toLocalDateTime(TimeZoneContext.System.currentTimeZone())
                 .format(DATETIME_DISPLAY)
         },
         color = MaterialTheme.colorScheme.outline

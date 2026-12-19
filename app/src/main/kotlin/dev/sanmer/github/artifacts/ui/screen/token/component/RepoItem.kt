@@ -15,7 +15,7 @@ import dev.sanmer.github.artifacts.database.model.Repo
 import dev.sanmer.github.artifacts.ui.component.Title
 import dev.sanmer.github.artifacts.ui.component.Value
 import dev.sanmer.github.artifacts.ui.screen.home.component.repoType
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 
@@ -38,7 +38,8 @@ fun RepoItem(
 
     Value(
         value = remember(repo.id, repo.pushedAt) {
-            repo.pushedAt.toLocalDateTime(TimeZone.currentSystemDefault()).format(DATETIME_DISPLAY)
+            repo.pushedAt.toLocalDateTime(TimeZoneContext.System.currentTimeZone())
+                .format(DATETIME_DISPLAY)
         },
         color = MaterialTheme.colorScheme.outline
     )
