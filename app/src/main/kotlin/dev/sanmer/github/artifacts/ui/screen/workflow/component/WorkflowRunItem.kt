@@ -17,7 +17,7 @@ import dev.sanmer.github.artifacts.ui.component.Value
 import dev.sanmer.github.model.workflow.run.WorkflowRun
 import dev.sanmer.github.model.workflow.run.WorkflowRunEvent
 import dev.sanmer.github.model.workflow.run.WorkflowRunStatus
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 
@@ -78,7 +78,8 @@ private fun Timer(
 ) {
     Value(
         value = remember(run.id) {
-            run.createdAt.toLocalDateTime(TimeZone.currentSystemDefault()).format(DATETIME_DISPLAY)
+            run.createdAt.toLocalDateTime(TimeZoneContext.System.currentTimeZone())
+                .format(DATETIME_DISPLAY)
         },
         color = MaterialTheme.colorScheme.outline
     )
