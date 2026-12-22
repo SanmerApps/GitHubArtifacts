@@ -59,6 +59,8 @@ import dev.sanmer.github.artifacts.ui.screen.workflow.component.WorkflowRunList
 import dev.sanmer.github.model.artifact.Artifact
 import dev.sanmer.github.model.workflow.Workflow
 import dev.sanmer.github.model.workflow.run.WorkflowRun
+import dev.sanmer.github.model.workflow.run.WorkflowRunEvent
+import dev.sanmer.github.model.workflow.run.WorkflowRunStatus
 
 @Composable
 fun WorkflowScreen(
@@ -84,6 +86,13 @@ fun WorkflowScreen(
             onClose = { viewModel.bottomSheet = BottomSheet.None },
             title = stringResource(R.string.workflow_run_event),
             value = query.event,
+            commonValues = listOf(
+                WorkflowRunEvent.Dynamic,
+                WorkflowRunEvent.PullRequest,
+                WorkflowRunEvent.Push,
+                WorkflowRunEvent.Schedule,
+                WorkflowRunEvent.WorkflowDispatch
+            ),
             onValueChange = { event -> viewModel.updateQuery { it.copy(event = event) } }
         )
 
@@ -91,6 +100,13 @@ fun WorkflowScreen(
             onClose = { viewModel.bottomSheet = BottomSheet.None },
             title = stringResource(R.string.workflow_run_status),
             value = query.status,
+            commonValues = listOf(
+                WorkflowRunStatus.Cancelled,
+                WorkflowRunStatus.Completed,
+                WorkflowRunStatus.Failure,
+                WorkflowRunStatus.InProgress,
+                WorkflowRunStatus.Success
+            ),
             onValueChange = { status -> viewModel.updateQuery { it.copy(status = status) } }
         )
     }

@@ -1,28 +1,24 @@
 package dev.sanmer.github.artifacts.ui.screen.workflow.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import dev.sanmer.github.artifacts.R
-import dev.sanmer.github.artifacts.ui.ktx.surface
 import dev.sanmer.github.model.workflow.Workflow
 
 @Composable
@@ -37,7 +33,7 @@ fun WorkflowList(
     modifier = modifier,
     state = state,
     contentPadding = contentPadding + PaddingValues(all = 15.dp),
-    verticalArrangement = Arrangement.spacedBy(15.dp)
+    verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
 ) {
     items(
         count = workflows.itemCount,
@@ -45,6 +41,7 @@ fun WorkflowList(
     ) { index ->
         workflows[index]?.let {
             WorkflowItem(
+                shapes = ListItemDefaults.segmentedShapes(index, workflows.itemCount),
                 workflow = it,
                 selected = it == workflow,
                 onClick = { onWorkflowChange(if (it == workflow) null else it) }
@@ -55,33 +52,26 @@ fun WorkflowList(
 
 @Composable
 private fun WorkflowItem(
+    shapes: ListItemShapes,
     workflow: Workflow,
     selected: Boolean,
     onClick: () -> Unit
-) = Row(
-    modifier = Modifier
-        .surface(
-            shape = MaterialTheme.shapes.medium,
-            backgroundColor = MaterialTheme.colorScheme.surface,
-            border = CardDefaults.outlinedCardBorder(false)
-        )
-        .clickable(onClick = onClick)
-        .padding(all = 15.dp)
-        .fillMaxWidth(),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(15.dp)
-) {
-    WorkflowItem(
-        workflow = workflow,
-        modifier = Modifier.weight(1f)
-    )
-
-    if (selected) {
-        Icon(
-            painter = painterResource(R.drawable.check_circle_fill),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(30.dp)
-        )
-    }
-}
+) = ListItem(
+    shapes = shapes,
+    colors = ListItemDefaults.colors(
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    ),
+    onClick = onClick,
+    contentPadding = PaddingValues(all = 15.dp),
+    content = { WorkflowItem(workflow = workflow) },
+    trailingContent = if (selected) {
+        {
+            Icon(
+                painter = painterResource(R.drawable.check_circle_fill),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(30.dp)
+            )
+        }
+    } else null
+)
