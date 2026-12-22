@@ -80,7 +80,7 @@ fun AddRepoBottomSheet(
         }.onLoading {
             Loading(
                 modifier = Modifier
-                    .height(200.dp)
+                    .height(185.dp)
                     .padding(bottom = 30.dp)
                     .fillMaxWidth()
             )
