@@ -25,7 +25,7 @@ import dev.sanmer.github.artifacts.ui.component.Title
 import dev.sanmer.github.artifacts.ui.component.Value
 import dev.sanmer.github.artifacts.ui.ktx.surface
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 
 @Composable
@@ -45,7 +45,8 @@ fun TokenItem(
         .fillMaxWidth(),
 ) {
     val expiredAt = remember(token.id) {
-        token.expiredAt.toLocalDate(TimeZone.currentSystemDefault()).format(LocalDate.Formats.ISO)
+        token.expiredAt.toLocalDate(TimeZoneContext.System.currentTimeZone())
+            .format(LocalDate.Formats.ISO)
     }
 
     Row(
