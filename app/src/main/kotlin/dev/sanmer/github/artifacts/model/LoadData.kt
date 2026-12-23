@@ -20,7 +20,6 @@ sealed class LoadData<out V> {
         }
     }
 
-    @IgnorableReturnValue
     inline fun <R> getOrElse(transform: (V) -> R?, defaultValue: () -> R): R {
         return (this as? Success)?.value?.let(transform) ?: defaultValue()
     }
